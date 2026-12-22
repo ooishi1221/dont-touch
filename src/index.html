@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="icon" href="data:,">
+<title>Don't Touch</title>
+<meta name="description" content="A letter in the sand. It arrives only once.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://beckyexists.com/dont-touch/">
+<meta property="og:title" content="Don't Touch">
+<meta property="og:description" content="A letter in the sand. It arrives only once.">
+<meta property="og:image" content="https://beckyexists.com/dont-touch/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!--STYLE-->
+</head>
+<body>
+<canvas id="sky" aria-label="Sand, drifting"></canvas>
+
+<h1 id="title" class="word soft on">A letter for you.</h1>
+<p id="say" class="word soft" role="status" aria-live="polite"></p>
+<p id="ps" class="soft"></p>
+
+<nav id="acts" class="soft">
+  <button id="open" class="main">Open</button>
+  <button id="write" class="main">Write a letter</button>
+  <button id="share" class="main">Send the sand</button>
+  <button id="tryIt" class="plain">Try it first</button>
+</nav>
+
+<section id="desk" class="soft">
+  <canvas id="pad" hidden></canvas>
+  <textarea id="text" rows="3" maxlength="40" placeholder="Keep it short" aria-label="Your letter" enterkeyhint="enter"></textarea>
+  <input id="psIn" maxlength="120" placeholder="P.S." aria-label="P.S." enterkeyhint="done">
+  <div id="deskActs">
+    <button id="back" class="plain">Cancel</button>
+    <button id="mode" class="plain">Draw it</button>
+    <button id="send" class="main">Scatter</button>
+  </div>
+</section>
+
+<!--SCRIPT-->
+</body>
+</html>

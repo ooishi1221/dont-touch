@@ -1,0 +1,30 @@
+:root{color-scheme:dark;--ink:#e9e4da;--dim:#8f8b84;--red:#ff4a3d;--b:max(26px,calc(env(safe-area-inset-bottom) + 14px))}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#000;color:var(--ink);overflow:hidden;overscroll-behavior:none;position:fixed;inset:0;
+  font:400 17px/1.8 ui-serif,"New York",Georgia,"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+[hidden]{display:none!important}
+#sky{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+/* 出る時も消える時も、ふわっと。言葉はいつも真ん中、ボタンはいつも下の同じ場所 */
+.soft{opacity:0;visibility:hidden;filter:blur(7px);transition:opacity 1.5s ease,filter 1.5s ease,visibility 0s 1.5s}
+.soft.on{opacity:1;visibility:visible;filter:blur(0);transition:opacity 1.9s ease,filter 1.9s ease,visibility 0s}
+.soft:not(.on) *{pointer-events:none!important}
+.word{position:fixed;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;padding:0 30px;font-weight:400;font-size:29px;line-height:1.5;letter-spacing:.005em;white-space:pre-line;pointer-events:none;text-wrap:balance;text-shadow:0 0 14px #000,0 0 5px #000,0 0 2px #000}
+button{font:inherit;color:inherit;background:none;border:0;min-height:50px;padding:0 16px;letter-spacing:.01em;cursor:pointer;touch-action:manipulation;border-radius:999px}
+button.main{background:var(--ink);color:#0b0a08;padding:0 28px}
+button.plain{color:var(--ink);font-size:15px;text-shadow:0 0 8px #000,0 0 3px #000}
+button:active{opacity:.6}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+button[disabled]{opacity:.35}
+#acts{position:fixed;left:0;right:0;bottom:var(--b);display:grid;grid-template-rows:52px 48px;row-gap:6px;justify-items:center;pointer-events:none}
+#acts button{grid-row:1;pointer-events:auto}#acts .plain{grid-row:2}
+#ps{position:fixed;left:0;right:0;top:72%;margin:0 auto;width:fit-content;max-width:min(22em,calc(100% - 68px));font-size:17px;line-height:1.9;white-space:pre-wrap;text-wrap:balance;word-break:auto-phrase;pointer-events:none;text-shadow:0 0 14px #000,0 0 6px #000,0 0 2px #000}
+#desk{position:fixed;inset:0;background:#000;display:flex;flex-direction:column;justify-content:flex-end;padding:max(20px,env(safe-area-inset-top)) 18px var(--b);gap:12px}
+textarea,input{font:inherit;color:var(--ink);background:none;border:0;border-radius:0;width:100%;resize:none;-webkit-user-select:text;user-select:text;caret-color:#ffb35c;outline:none}
+input:focus{border-bottom-color:var(--ink)}
+textarea{flex:1;font-size:46px;line-height:1.35;text-align:center;padding-top:16vh;font-weight:600}
+input{font-size:17px;padding:12px 4px;border-bottom:1px solid #3a3834}
+::placeholder{color:#6f6b64;font-weight:400}
+#pad{flex:1;width:100%;min-height:0;touch-action:none;cursor:crosshair}
+#deskActs{display:flex;justify-content:center;gap:4px}
+@media (min-width:800px){.word{font-size:36px}#ps{font-size:20px}}
+@media (prefers-reduced-motion:reduce){.soft,.soft.on{filter:none}}
